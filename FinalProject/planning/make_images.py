@@ -1,10 +1,3 @@
-"""Render the planning documents to PNGs for posting inline.
-
-One image per wireframe sheet, one for the component inventory, one for the
-sitemap. Written at 2x so they stay sharp when a discussion board scales them.
-
-Run: python3 planning/make_images.py   (from the FinalProject folder)
-"""
 import asyncio, pathlib, sys
 from playwright.async_api import async_playwright
 
@@ -14,7 +7,6 @@ PAD = 18  # breathing room around each captured element
 
 
 async def shoot(pg, selector, path, nth=0):
-    """Capture one element plus a margin, so it does not sit edge to edge."""
     box = await pg.evaluate("""([sel, n, pad]) => {
       const el = document.querySelectorAll(sel)[n];
       if (!el) return null;
@@ -41,7 +33,6 @@ async def main():
                                   device_scale_factor=2)
         pg = await ctx.new_page()
 
-        # ---- the six page wireframes --------------------------------------
         await pg.goto((HERE / "wireframes.html").as_uri(), wait_until="load")
         await pg.wait_for_timeout(400)
         n_sheets = await pg.evaluate("document.querySelectorAll('.sheet').length")
@@ -51,7 +42,6 @@ async def main():
             f = OUT / f"wireframe-{name}.png"
             (made if await shoot(pg, ".sheet", f, i) else missing).append(f.name)
 
-        # ---- the inventory table and the measurement note ------------------
         f = OUT / "wireframe-7-inventory.png"
         ok = await pg.evaluate("""([pad]) => {
           const h = [...document.querySelectorAll('h2')]
@@ -81,9 +71,6 @@ async def main():
         await ctx.close()
         await b.close()
 
-    # These are flat-colour diagrams with antialiased text. A 128-colour
-    # palette is visually lossless on them and about 72% smaller, which
-    # matters because they get posted and downloaded.
     from PIL import Image
     for n in made:
         f = OUT / n
