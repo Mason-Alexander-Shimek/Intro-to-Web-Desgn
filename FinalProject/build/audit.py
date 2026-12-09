@@ -1,8 +1,7 @@
 import asyncio, pathlib, json
 from playwright.async_api import async_playwright
 
-# resolve from this file, so the audit follows the folder instead of a
-# hard-coded path that breaks the moment the project is renamed or copied
+
 A = pathlib.Path(__file__).resolve().parent.parent
 PAGES = ["index.html", "world.html", "dominion.html", "vallam.html", "factions.html", "houses.html"]
 
