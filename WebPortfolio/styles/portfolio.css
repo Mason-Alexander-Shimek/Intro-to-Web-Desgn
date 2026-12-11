@@ -1,0 +1,290 @@
+/* ----------------------------------------------------- */
+/* ---------------  CONTENTS  -------------------------- */
+/* ----------------------------------------------------- */
+/*
+   Portfolio landing page.
+
+   Tokens and the FILE CARD GROUP component are taken from my component
+   library (Assignment6/components.html). The library's unthemed defaults are
+   used rather than the cyberpunk palette, so the hub stays neutral and does
+   not look like it belongs to any one of the three projects it links to.
+
+   1. TOKENS
+   2. PAGE SETUP
+   3. NAV
+   4. HEADER
+   5. FILE CARD GROUP        (from the component library)
+   6. CARD LINK
+   7. COURSEWORK LIST
+   8. FOOTER
+   9. NARROW SCREENS
+*/
+
+/* ----------------------------------------------------- */
+/* 1. TOKENS                                              */
+/* ----------------------------------------------------- */
+:root {
+  --screen: #0F1114;
+  --panel:  #1C1F21;
+  --rule:   #46494A;
+  --muted:  #838887;
+  --body:   #DCE1DD;
+  --hue:    #BFC4C1;
+  --accent: #E8C48A;
+
+  --mono: "IBM Plex Mono", Consolas, Monaco, "Courier New", monospace;
+  --display: "VT323", "IBM Plex Mono", monospace;
+  --wrap: 1120px;
+  --tap: 44px;
+}
+
+/* ----------------------------------------------------- */
+/* 2. PAGE SETUP                                          */
+/* ----------------------------------------------------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background-color: var(--screen);
+  color: var(--body);
+  font-family: var(--mono);
+  font-size: 16px;
+  line-height: 1.8;
+  letter-spacing: 0.01em;
+}
+
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 22px; }
+
+a { color: var(--hue); }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  left: 22px;
+  top: 10px;
+  z-index: 20;
+  padding: 10px 14px;
+  background-color: var(--panel);
+  border: 1px solid var(--hue);
+}
+
+/* ----------------------------------------------------- */
+/* 3. NAV                                                 */
+/* ----------------------------------------------------- */
+/* Here so the hub can grow an About and a Contact page later without the
+   header needing to change. */
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--screen);
+  border-bottom: 2px solid var(--rule);
+}
+
+.nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 26px;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.brand {
+  margin-right: auto;
+  padding: 14px 0;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--body);
+  text-decoration: none;
+}
+
+.nav-links { display: flex; flex-wrap: wrap; gap: 4px 22px; margin: 0; padding: 0; list-style: none; }
+
+.nav-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-size: 14px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--hue); text-decoration: underline; }
+
+/* ----------------------------------------------------- */
+/* 4. HEADER                                              */
+/* ----------------------------------------------------- */
+.page-head { padding: 54px 0 10px; }
+
+.page-head h1 {
+  margin: 0 0 14px;
+  font-family: var(--display);
+  font-size: 58px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: 0.02em;
+  color: var(--body);
+}
+
+/* --rule measured 2.08:1 here, below the 3.0 large text needs. --muted
+   clears it at about 5.4:1 and still reads as a separator. */
+.page-head h1 .bar { color: var(--muted); padding: 0 6px; }
+
+.lede { max-width: 66ch; margin: 0; font-size: 17px; color: var(--muted); }
+
+.section-head {
+  margin: 46px 0 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--rule);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ----------------------------------------------------- */
+/* 5. FILE CARD GROUP   (from the component library)      */
+/* ----------------------------------------------------- */
+/* Three equal columns, counted rather than auto-fit, so the last card can
+   never be orphaned onto a row of its own. */
+.file-card-group {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 28px 0 46px;
+}
+
+.file-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--panel);
+  border: 1px solid var(--rule);
+  padding: 12px;
+}
+
+.file-card h3 {
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: center;
+  margin: 0 0 2px;
+}
+
+/* Inline, this link was a 17px tap target, under the 24px minimum. As a
+   block with padding it fills the card's width and clears 44px. */
+.file-card h3 a {
+  /* A fixed box for the title. One project's name runs to two lines and the
+     others to one, which pushed its thumbnail 45px below its neighbours' and
+     broke the row's alignment. Reserving two lines keeps the images level. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 74px;
+  padding: 10px 6px;
+  color: var(--hue);
+  text-decoration: none;
+}
+.file-card h3 a:hover, .file-card h3 a:focus-visible { text-decoration: underline; }
+
+.file-card cite {
+  display: block;
+  text-align: center;
+  font-style: normal;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.file-card picture, .file-card img {
+  display: block;
+  width: 100%;
+  margin: 0 auto 14px;
+}
+
+.file-card img { height: auto; border: 1px solid var(--rule); }
+
+.file-card p {
+  margin: 0 0 16px;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------- */
+/* 6. CARD LINK                                           */
+/* ----------------------------------------------------- */
+.card-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--tap);
+  margin-top: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--rule);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--hue);
+}
+
+.card-go:hover, .card-go:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ----------------------------------------------------- */
+/* 7. COURSEWORK LIST                                     */
+/* ----------------------------------------------------- */
+.coursework { margin: 24px 0 10px; padding: 0; list-style: none; }
+
+.coursework li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 14px;
+}
+
+.coursework a { min-width: 13ch; }
+.coursework span { color: var(--muted); }
+
+/* ----------------------------------------------------- */
+/* 8. FOOTER                                              */
+/* ----------------------------------------------------- */
+.site-foot {
+  margin-top: 56px;
+  border-top: 2px solid var(--rule);
+}
+
+.foot-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 20px 22px 44px;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.foot-inner p { margin: 0 0 4px; }
+
+/* ----------------------------------------------------- */
+/* 9. NARROW SCREENS                                      */
+/* ----------------------------------------------------- */
+@media (max-width: 860px) {
+  .file-card-group { grid-template-columns: 1fr; }
+  .page-head { padding-top: 34px; }
+  .page-head h1 { font-size: 40px; }
+  .brand { margin-right: 0; }
+}
